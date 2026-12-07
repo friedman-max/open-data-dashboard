@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-data-dashboard"
+version = "0.1.0"
+description = "Interactive Karnataka rainfall open-data explorer with caching, charts, and plain-language insights."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "streamlit>=1.39",
+  "pandas>=2.2",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+open-data-fetch = "open_data_dashboard.fetcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
